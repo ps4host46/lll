@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AK PS4 Jailbreak Host</title>
+  <link rel="stylesheet" href="includes/style.css">
+</head>
+<body>
+  <main id="host-scene" aria-label="AK PS4 Jailbreak Host">
+    <!-- Dynamic cards intentionally cover the baked-in cards in the artwork. -->
+    <section id="console-info" class="info-card" aria-live="polite">
+      <div class="card-title">Console Info</div>
+      <div>System: <span id="system-version">Detecting...</span></div>
+      <div>IP Address: <span id="host-address">Detecting...</span></div>
+    </section>
+
+    <section id="status-card" class="status-card" aria-live="polite">
+      <div class="card-title">Status</div>
+      <div class="status-line"><span id="status-dot"></span><span id="status-text">Detecting...</span></div>
+    </section>
+
+    <!-- Functional hit area over the circular Jailbreak button in the artwork. -->
+    <button id="jeilbrek" class="jailbreak-hit" type="button" aria-label="Jailbreak">
+      <span class="sr-only">Jailbreak</span>
+    </button>
+
+    <div id="kernel-options" aria-label="Exploit chain">
+      <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+      <label for="netctrl-exploit">NetCtrl</label>
+      <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
+      <label for="lapse-exploit">Lapse</label>
+    </div>
+
+    <section id="jb-progress" class="jb-progress" aria-live="polite" aria-label="Jailbreak progress" hidden>
+      <div class="jb-progress-header">
+        <div>Jailbreak Progress</div>
+        <button id="jb-progress-close" type="button" aria-label="Close progress window">×</button>
+      </div>
+      <div id="jb-progress-stage" class="jb-progress-stage">Preparing...</div>
+      <div class="jb-progress-bar"><span id="jb-progress-fill"></span></div>
+      <div class="jb-progress-percent" id="jb-progress-percent">0%</div>
+      <div class="jb-progress-table">
+        <div class="jb-row jb-row-head"><span>Stage</span><span>Status</span></div>
+        <div class="jb-row" data-stage="webkit"><span>WebKit / Userland</span><span class="jb-state">Waiting</span></div>
+        <div class="jb-row" data-stage="rw"><span>Read / Write Access</span><span class="jb-state">Waiting</span></div>
+        <div class="jb-row" data-stage="exploit"><span>Kernel Exploit</span><span class="jb-state">Waiting</span></div>
+        <div class="jb-row" data-stage="kernel"><span>Kernel Patches</span><span class="jb-state">Waiting</span></div>
+        <div class="jb-row" data-stage="payload"><span>Payload</span><span class="jb-state">Waiting</span></div>
+        <div class="jb-row" data-stage="done"><span>Jailbreak</span><span class="jb-state">Waiting</span></div>
+      </div>
+      <div id="jb-progress-message" class="jb-progress-message">Ready.</div>
+    </section>
+
+    <pre id="console" aria-live="polite">Ready. Awaiting execution...
+    </pre>
+  </main>
+
+  <script src="src/main.js"></script>
+  <script src="includes/script.js"></script>
+</body>
+</html>
